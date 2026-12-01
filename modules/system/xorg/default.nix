@@ -45,6 +45,7 @@
         screenkey
         xdotool
         xkblayout-state # for reaper layout script
+        libXScrnSaver # possible fix for libXss.so.1 error?
       ];
     })
 
