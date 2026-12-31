@@ -5,6 +5,14 @@ let
 
     fcd() { local t; t="$(fzf)" && cd -- "$(dirname -- "$t")"; }
 
+    unprefix() {
+      if [[ -z $1 ]]; then
+        echo "usage: unprefix PREFIX" >&2
+        return 1
+      fi
+      rename -o -- "$1" \'\' "$1"*
+    }
+
   '';
 in {
   imports = [
