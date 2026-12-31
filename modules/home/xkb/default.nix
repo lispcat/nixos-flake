@@ -7,7 +7,7 @@
         type = "fcitx5";
         enable = true;
         fcitx5 = {
-          # waylandFrontend = true;
+          waylandFrontend = true;
           addons = with pkgs; [
             pkgs-stable.fcitx5-mozc
             fcitx5-fluent

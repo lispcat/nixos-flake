@@ -46,6 +46,7 @@
 
     # desktop
     greetd.enable = false;
+    ly.enable = false;
 
     # wayland
     wayland.enable = false;

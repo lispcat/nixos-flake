@@ -128,7 +128,12 @@
 
       ## Misc ##############################################
 
+      # save gsettings
       programs.dconf.enable = true;
+
+      # tells gsettings where the org.gnome.desktop.interface schema is
+      environment.sessionVariables.GSETTINGS_SCHEMA_DIR =
+        "${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0/schemas";
 
       # write nixpkgs version to file (for scripts)
       environment.etc."nixpkgs-branch".text = pkgs-branch;

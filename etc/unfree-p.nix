@@ -14,6 +14,7 @@ let
     "bitwig-studio6"
     "bitwig-studio-unwrapped"
     "losslessaudiochecker"
+    "obsidian"
 
     # games
     "steam"

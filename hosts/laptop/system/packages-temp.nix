@@ -2,7 +2,8 @@
 
 let
   # base-emacs = pkgs.emacs30-pgtk;
-  base-emacs = pkgs-stable.emacs-gtk;
+  # base-emacs = pkgs-stable.emacs-gtk;
+  base-emacs = pkgs-stable.emacs-pgtk;
   emacs-with-pkgs =
     (pkgs.emacsPackagesFor base-emacs).emacsWithPackages (epkgs: [
       epkgs.vterm
@@ -70,6 +71,7 @@ in {
     ### Desktop #####################################################
 
     gtk3
+    glib  # gsettings
     rofi
     mako  # notification daemon
     libnotify  # notify-send
@@ -81,7 +83,7 @@ in {
     networkmanagerapplet
     pavucontrol
     thunar
-    # showmethekey
+    showmethekey
     # nicotine-plus
     # proxychains-ng
     projectm_3
@@ -142,11 +144,14 @@ in {
     essentia-extractor
     restic
     stow
+    eww
+    jq
 
     # python
 
     (python313.withPackages (ps: [
       ps.prompt-toolkit
+      ps.python-lsp-server
     ]))
 
 
@@ -195,6 +200,7 @@ in {
     kdePackages.kdenlive
     # temp fix for mixxx till 2.6
     mixxx
+    pkgs-stable.obsidian
     # (mixxx.overrideAttrs (oldAttrs: {
     #   version = "2.5-bleeding";
     #   src = fetchFromGitHub {
@@ -214,6 +220,7 @@ in {
         pkgs.pipewire.jack
       ];
     })
+    pipewire.jack
 
     j4-dmenu-desktop
     virt-manager
@@ -254,7 +261,7 @@ in {
     # variable
     vollkorn
     recursive
-    xits-math
+    # xits-math # archived upstream
     liberation_ttf
 
     # japanese

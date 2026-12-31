@@ -29,6 +29,6 @@
     fcitx.enable = true;
 
     # games
-    smapi.enable = true;
+    smapi.enable = false;
   };
 }

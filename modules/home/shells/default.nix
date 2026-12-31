@@ -1,6 +1,12 @@
 { lib, mkFeature, ... }:
 
-{
+let
+  init = ''
+
+    fcd() { local t; t="$(fzf)" && cd -- "$(dirname -- "$t")"; }
+
+  '';
+in {
   imports = [
     (mkFeature "zsh" "Enable zsh config for user" {
       programs.zsh = {
@@ -23,7 +29,11 @@
 
           LSP_USE_PLISTS = "true"; # emacs lsp-booster
 
+          ##### NOTE: avoid setting DE variables here, for DE cross compatibility.
+
           ### --- WAYLAND --- ###
+
+          ### legacy ###
 
           # -- app-specific --
           # NIXOS_OZONE_WL = "1"; # enable native wayland on chromium/electron
@@ -43,11 +53,11 @@
           # QT_IM_MODULES = "wayland;fcitx;ibus";
           # GLFW_IM_MODULE = "fcitx";
 
-          GTK_IM_MODULE = "fcitx";
-          QT_IM_MODULE = "fcitx";
+          # GTK_IM_MODULE = "fcitx";
+          # QT_IM_MODULE = "fcitx";
 
           #### --- Xorg --- ####
-          MOZ_USE_XINPUT2 = 1;
+          # MOZ_USE_XINPUT2 = 1;
         };
 
         shellAliases = {
@@ -67,7 +77,7 @@
           recursive-find = "grep -rnw . -e";
         };
 
-        initContent = lib.mkOrder 550 ''
+        initContent = lib.mkOrder 550 (''
           # autosuggestion text color
           ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#757575'
 
@@ -78,7 +88,7 @@
           # emacs eat intergration
           [ -n "$EAT_SHELL_INTEGRATION_DIR" ] && [ -f "$EAT_SHELL_INTEGRATION_DIR" ] && \
             source "$EAT_SHELL_INTEGRATION_DIR/zsh"
-        '';
+        '' + init);
       };
     })
   ];

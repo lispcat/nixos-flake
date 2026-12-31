@@ -6,7 +6,8 @@
     (mkFeature "wayland" "Enable generic wayland stuff" {
       environment.systemPackages = with pkgs; [
         wlsunset  # color temperature
-        sway-contrib.grimshot  # screenshot
+        # sway-contrib.grimshot  # screenshot for sway
+        grimblast  # screenshot for hyprland
         bemenu  # dmenu replacement
         wbg  # minimal wallpaper daemon
         wl-clipboard-rs  # cli clipboard access
@@ -21,6 +22,8 @@
         hyprpaper    # wallpapers
         hyprpicker   # color-picker
         hyprland-per-window-layout
+        inotify-tools
+        hyprpolkitagent
       ];
     })
 
@@ -48,6 +51,24 @@
         };
         useTextGreeter = true;
       };
+    })
+
+    (mkFeature "ly" "Enable ly display manager" {
+      services.displayManager.ly =
+        let
+          customSessions = pkgs.writeTextDir "hyprland-zsh.desktop" ''
+            [Desktop Entry]
+            Name=Hyprland (zsh login)
+            Exec=${pkgs.zsh}/bin/zsh -l -c start-hyprland
+            Type=Application
+          '';
+        in {
+          enable = true;
+          settings = {
+            # custom_sessions = "${customSessions}"; -- ly is smart, no need
+            save = true;
+          };
+        };
     })
 
     (mkFeature "river" "Enable riverwm" {

@@ -41,16 +41,17 @@
     renoise.enable = true;
 
     # desktop
-    greetd.enable = true;
+    greetd.enable = false;
+    ly.enable = true;
 
     # wayland
-    wayland.enable = false;
+    wayland.enable = true;
     river.enable = false;
-    hyprland.enable = false;
+    hyprland.enable = true;
 
     # xorg
-    xorg.enable = true;
-    xmonad.enable = true;
+    xorg.enable = false;
+    xmonad.enable = false;
 
     # zsh
     zsh.enable = true;
