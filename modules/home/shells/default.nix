@@ -10,7 +10,7 @@ let
         echo "usage: unprefix PREFIX" >&2
         return 1
       fi
-      rename -o -- "$1" \'\' "$1"*
+      rename -o -- "$1" "" "$1"*
     }
 
   '';
