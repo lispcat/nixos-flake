@@ -39,6 +39,7 @@ in {
     vim
     git
     wget
+    unrar-free
     curl
     zip
     unzip

@@ -38,6 +38,8 @@ in
     gnumake
     # findutils
     xauth # needed for x11 forwarding?
+    wget
+    unrar-free
 
     ### Applications ###
 
@@ -73,7 +75,13 @@ in
     spek
     nicotine-plus
     kid3
-    losslessaudiochecker
+    (pkgs.losslessaudiochecker.overrideAttrs (old: {
+      src = pkgs.requireFile {
+        name = "LAC-Linux-64bit.tar.gz";
+        sha256 = "1i1zbl7sqwxwmhw89lgz922l5k85in3y76zb06h8j3zd0lb20wkq";
+        message = "Run: nix-store --add-fixed sha256 /path/to/LAC-Linux-64bit.tar.gz";
+      };
+    }))
     flac
 
     ### Scripts ###

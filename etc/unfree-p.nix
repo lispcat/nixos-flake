@@ -13,7 +13,7 @@ let
     "bitwig-studio"
     "bitwig-studio6"
     "bitwig-studio-unwrapped"
-    "losslessaudiochecker"
+    "losslessaudiochecker" "LAC-Linux-64bit.tar.gz" "LAC-Linux"
     "obsidian"
 
     # games
